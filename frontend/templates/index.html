@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaperReader - 智能论文检索与推荐</title>
+    <link rel="stylesheet" href="/static/style.css?v={{ version }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 PaperReader</h1>
+            <p class="subtitle">AI 驱动的学术论文检索、摘要与推荐系统</p>
+        </header>
+
+        <!-- Search Form -->
+        <div class="search-card">
+            <form id="searchForm">
+                <div class="search-row">
+                    <div class="search-input-wrapper">
+                        <input
+                            type="text"
+                            id="queryInput"
+                            name="query"
+                            placeholder="输入研究领域关键词或作者姓名..."
+                            required
+                            autocomplete="off"
+                        />
+                        <button type="submit" id="searchBtn" class="btn-primary">
+                            <span class="btn-icon">🔍</span>
+                            <span>开始检索</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <div class="option-group">
+                        <label>搜索模式</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="keyword" checked>
+                                <span>关键词/领域</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="author">
+                                <span>作者姓名</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="title">
+                                <span>论文标题</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="domain">研究领域（可选）</label>
+                        <select id="domain" name="domain">
+                            <option value="">不限领域</option>
+                            <option value="AI/ML">🤖 AI / 机器学习</option>
+                            <option value="NLP">💬 自然语言处理</option>
+                            <option value="CV">👁 计算机视觉</option>
+                            <option value="Systems">⚙️ 系统/网络</option>
+                            <option value="Security">🔒 安全/密码学</option>
+                            <option value="Theory">📐 理论计算机科学</option>
+                            <option value="Physics">🔬 物理学</option>
+                            <option value="Biology">🧬 生物学</option>
+                            <option value="Medicine">🏥 医学</option>
+                            <option value="Chemistry">⚗️ 化学</option>
+                            <option value="Mathematics">📊 数学</option>
+                            <option value="Economics">💰 经济学</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="paperLimit">搜索数量</label>
+                        <select id="paperLimit" name="paper_limit">
+                            <option value="10">10 篇</option>
+                            <option value="30">30 篇</option>
+                            <option value="50" selected>50 篇</option>
+                            <option value="100">100 篇</option>
+                            <option value="200">200 篇</option>
+                            <option value="500">500 篇</option>
+                            <option value="1000">1000 篇</option>
+                            <option value="2000">2000 篇</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="recommendTop">推荐数量</label>
+                        <select id="recommendTop" name="recommend_top">
+                            <option value="5">5 篇</option>
+                            <option value="10" selected>10 篇</option>
+                            <option value="20">20 篇</option>
+                            <option value="30">30 篇</option>
+                            <option value="50">50 篇</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label>年份范围（可选）</label>
+                        <div class="year-range">
+                            <input type="number" id="yearFrom" name="year_from" placeholder="起始年" min="1900" max="2026" />
+                            <span>—</span>
+                            <input type="number" id="yearTo" name="year_to" placeholder="截止年" min="1900" max="2026" />
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label>顶会过滤</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="topVenuesOnly" name="top_venues_only" value="true" />
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">只看顶会</span>
+                        </label>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progressSection" class="progress-section hidden">
+            <div class="progress-bar-wrapper">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <span id="progressPercent" class="progress-percent">0%</span>
+            </div>
+            <p id="progressMessage" class="progress-message"></p>
+        </div>
+
+        <!-- Results Area -->
+        <div id="resultsSection" class="results-section">
+            <div id="resultsContainer"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Powered by <strong>Semantic Scholar API</strong> + <strong>DeepSeek</strong> | 数据来源于公开学术数据库</p>
+    </footer>
+
+    <script src="/static/script.js?v={{ version }}"></script>
+</body>
+</html>
